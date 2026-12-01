@@ -1,0 +1,4 @@
+#!/bin/sh
+# Dopo ogni commit aggiorna il vault Obsidian. Non blocca mai il commit.
+# Attivazione (una volta per clone): git config core.hooksPath scripts/git-hooks
+python3 "$(git rev-parse --show-toplevel)/scripts/obsidian_sync.py" || echo "obsidian_sync: vault non aggiornato (il commit è comunque salvato)" >&2
